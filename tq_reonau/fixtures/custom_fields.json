@@ -1,0 +1,352 @@
+[
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "site_or_enduser in QT",
+        "fieldname": "site_or_enduser",
+        "fieldtype": "Data",
+        "label": "Site / End User",
+        "insert_after": "valid_till"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "technical_scope_section",
+        "fieldname": "technical_scope_section",
+        "fieldtype": "Section Break",
+        "label": "Technical Scope and Deliverables",
+        "insert_after": "other_charges_calculation"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "remarks",
+        "fieldname": "remarks",
+        "fieldtype": "Small Text",
+        "label": "Remarks",
+        "insert_after": "technical_scope_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "scope_of_supply_services",
+        "fieldname": "scope_of_supply_services",
+        "fieldtype": "Small Text",
+        "label": "Scope of Supply and Services",
+        "insert_after": "remarks"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "exclusions",
+        "fieldname": "exclusions",
+        "fieldtype": "Small Text",
+        "label": "Exclusions",
+        "insert_after": "scope_of_supply_services"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "cb_technical_scope",
+        "fieldname": "cb_technical_scope",
+        "fieldtype": "Column Break",
+        "insert_after": "exclusions"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "engineering_project_deliverables",
+        "fieldname": "engineering_project_deliverables",
+        "fieldtype": "Small Text",
+        "label": "Engineering and Project Deliverables",
+        "insert_after": "cb_technical_scope"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "technical_clarifications",
+        "fieldname": "technical_clarifications",
+        "fieldtype": "Small Text",
+        "label": "Technical Clarifications",
+        "insert_after": "engineering_project_deliverables"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "quotation_basis_section",
+        "fieldname": "quotation_basis_section",
+        "fieldtype": "Section Break",
+        "label": "Quotation Basis",
+        "insert_after": "technical_clarifications"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "quotation_basis",
+        "fieldname": "quotation_basis",
+        "fieldtype": "Table",
+        "label": "Quotation Basis",
+        "options": "Quotation Basis",
+        "insert_after": "quotation_basis_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "optional_items_section",
+        "fieldname": "optional_items_section",
+        "fieldtype": "Section Break",
+        "label": "Optional Items",
+        "insert_after": "quotation_basis"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "optional_items_description",
+        "fieldname": "optional_items_description",
+        "fieldtype": "HTML",
+        "label": "Optional Items Information",
+        "options": "<p>Optional items are priced separately from the base quotation.</p>",
+        "insert_after": "optional_items_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "optional_items",
+        "fieldname": "optional_items",
+        "fieldtype": "Table",
+        "label": "Optional Items",
+        "options": "Quotation Optional Item",
+        "insert_after": "optional_items_description"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "optional_items_total",
+        "fieldname": "optional_items_total",
+        "fieldtype": "Currency",
+        "label": "Optional Items Total",
+        "read_only": 1,
+        "insert_after": "optional_items"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "attachments_section",
+        "fieldname": "attachments_section",
+        "fieldtype": "Section Break",
+        "label": "Attachments",
+        "insert_after": "optional_items_total"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Quotation",
+        "module": "Reonau",
+        "name": "quotation_attachments",
+        "fieldname": "quotation_attachments",
+        "fieldtype": "Table",
+        "label": "Attachments",
+        "options": "Quotation Attachment",
+        "insert_after": "attachments_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "technical_scope_tab in SO",
+        "fieldname": "technical_scope_tab",
+        "label": "Technical Scope",
+        "fieldtype": "Tab Break",
+        "insert_after": "terms"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "quotation_basis in SO",
+        "fieldname": "quotation_basis",
+        "label": "Quotation Basis",
+        "fieldtype": "Table",
+        "options": "Quotation Basis",
+        "insert_after": "technical_scope_tab"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "remarks in SO",
+        "fieldname": "remarks",
+        "label": "Remarks",
+        "fieldtype": "Small Text",
+        "insert_after": "quotation_basis"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "scope_of_supply_services in SO",
+        "fieldname": "scope_of_supply_services",
+        "label": "Scope of Supply and Services",
+        "fieldtype": "Small Text",
+        "insert_after": "remarks"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "exclusions in SO",
+        "fieldname": "exclusions",
+        "label": "Exclusions",
+        "fieldtype": "Small Text",
+        "insert_after": "scope_of_supply_services"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "site_or_enduser in SO",
+        "fieldname": "site_or_enduser",
+        "label": "Site / End User",
+        "fieldtype": "Data",
+        "insert_after": "customer_name"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "order_coordination_tab in SO",
+        "fieldname": "order_coordination_tab",
+        "label": "Order Coordination",
+        "fieldtype": "Tab Break",
+        "insert_after": "exclusions"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "customer_contacts_section in SO",
+        "fieldname": "customer_contacts_section",
+        "label": "Customer Contacts",
+        "fieldtype": "Section Break",
+        "insert_after": "order_coordination_tab"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "customer_contacts in SO",
+        "fieldname": "customer_contacts",
+        "label": "Customer Contacts",
+        "fieldtype": "Table",
+        "options": "Sales Order Customer Contact",
+        "insert_after": "customer_contacts_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "internal_contacts_section in SO",
+        "fieldname": "internal_contacts_section",
+        "label": "Internal Contacts",
+        "fieldtype": "Section Break",
+        "insert_after": "customer_contacts"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "internal_contacts in SO",
+        "fieldname": "internal_contacts",
+        "label": "Internal Contacts",
+        "fieldtype": "Table",
+        "options": "Sales Order Internal Contact",
+        "insert_after": "internal_contacts_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "order_remarks in SO",
+        "fieldname": "order_remarks",
+        "label": "Remarks",
+        "fieldtype": "Small Text",
+        "insert_after": "internal_contacts"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "tab_milestone",
+        "fieldname": "tab_milestone",
+        "fieldtype": "Tab Break",
+        "label": "Milestone",
+        "insert_after": "order_remarks"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "payment_milestone_section",
+        "fieldname": "payment_milestone_section",
+        "fieldtype": "Section Break",
+        "label": "Milestone Terms",
+        "insert_after": "tab_milestone"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "payment_milestone_template in SO",
+        "fieldname": "payment_milestone_template",
+        "fieldtype": "Link",
+        "options": "Payment Milestone Template",
+        "label": "Milestone Template",
+        "insert_after": "payment_milestone_section"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "payment_milestone_schedule in SO",
+        "fieldname": "payment_milestone_schedule",
+        "fieldtype": "Table",
+        "options": "Payment Milestone Schedule",
+        "label": "Milestone Schedule",
+        "insert_after": "payment_milestone_template"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "tab_so_workflow",
+        "fieldname": "tab_so_workflow",
+        "fieldtype": "Tab Break",
+        "label": "Sales Order Approval Detail",
+        "insert_after": "payment_milestone_schedule"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Sales Order",
+        "module": "Reonau",
+        "name": "sales_order_approval_detail in SO",
+        "fieldname": "sales_order_approval_detail",
+        "fieldtype": "Table",
+        "options": "Sales Order Approval Detail",
+        "label": "Sales Order Approval Detail",
+        "insert_after": "tab_so_workflow"
+    }
+]

@@ -1,0 +1,52 @@
+{
+    "actions": [],
+    "creation": "2017-08-10 15:34:09.409562",
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "field_order": [
+     "payment_term",
+     "description",
+     "payment_perc"
+    ],
+    "fields": [
+     {
+      "columns": 2,
+      "fieldname": "payment_term",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Payment Milestone Term",
+      "options": "Payment Milestone Term"
+     },
+     {
+      "columns": 2,
+      "fetch_from": "payment_term.description",
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "in_list_view": 1,
+      "label": "Description"
+     },
+     {
+      "columns": 2,
+      "fetch_from": "payment_term.payment_perc",
+      "fetch_if_empty": 1,
+      "fieldname": "payment_perc",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Payment Percentage (%)"
+     }
+    ],
+    "index_web_pages_for_search": 1,
+    "istable": 1,
+    "links": [],
+    "modified": "2021-02-24 11:56:12.410807",
+    "modified_by": "Administrator",
+    "module": "Reonau",
+    "name": "Payment Milestone Template Detail",
+    "owner": "Administrator",
+    "permissions": [],
+    "quick_entry": 1,
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "track_changes": 1
+   }
