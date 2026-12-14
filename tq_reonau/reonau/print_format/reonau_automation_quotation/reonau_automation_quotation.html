@@ -1,0 +1,835 @@
+<style>
+    @page {
+      size: A4;
+      margin: 8mm 8mm 12mm 8mm;
+    }
+    
+    .print-format {
+      font-family: Montserrat, Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+      color: #000;
+      background: #fff;
+    }
+    
+    .print-format table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    
+    .print-format h1 {
+      font-size: 17pt;
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+    
+    .print-format h1.sub {
+      margin: 22px 0 12px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    
+    .print-format h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 6px;
+      line-height: 1.3;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    
+    .print-format h2.base {
+      margin-top: 16px;
+    }
+    
+    .print-format p {
+      margin: 8px 0;
+      font-size: 10pt;
+    }
+    
+    /* Information table */
+    .print-format .info th,
+    .print-format .info td {
+      border: 1px solid #7d8594;
+      padding: 4px 6px;
+      vertical-align: middle;
+      text-align: left;
+      word-wrap: break-word;
+      font-size: 10pt;
+    }
+    
+    .print-format .info th {
+      font-weight: 400;
+      color: #000;
+    }
+    
+    .print-format .info .address p {
+      margin: 0;
+    }
+    
+    /* Data tables */
+    .print-format .grid {
+      margin-bottom: 12px;
+    }
+    
+    .print-format .grid th,
+    .print-format .grid td {
+      border: 1px solid #cfd4dc;
+      padding: 5px 6px;
+      vertical-align: top;
+      text-align: left;
+      word-wrap: break-word;
+      font-size: 10pt;
+    }
+    
+    .print-format .grid th {
+      background: #dce6f1;
+      color: #000;
+      font-weight: 700;
+      white-space: nowrap;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    
+    .print-format .grid th:first-child:nth-last-child(3) {
+      white-space: normal;
+    }
+    
+    .print-format .grid .num {
+      text-align: right;
+    }
+    
+    .print-format .grid td.num {
+      white-space: nowrap;
+    }
+    
+    .print-format .grid .total td {
+      font-weight: 700;
+    }
+    
+    .print-format .code {
+      font-size: 9.5pt;
+      overflow-wrap: break-word;
+    }
+    
+    /* Table pagination */
+    .print-format thead {
+      display: table-header-group;
+    }
+    
+    .print-format tr {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    
+    .print-format .keep {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    
+    .print-format .new-page {
+      page-break-before: always;
+      break-before: page;
+    }
+    
+    /* Plain and rich text */
+    .print-format .plain {
+      white-space: pre-wrap;
+    }
+    
+    .print-format .rich ul,
+    .print-format .rich ol {
+      margin: 4px 0;
+      padding-left: 18px;
+    }
+    
+    .print-format .rich li[data-list="bullet"] {
+      list-style-type: disc;
+    }
+    
+    .print-format .rich.ql-editor {
+      padding: 0;
+      height: auto;
+      overflow: visible;
+      font-size: 10pt;
+    }
+    
+    .print-format .rich,
+    .print-format .rich p,
+    .print-format .rich li {
+      line-height: 1.6;
+      font-size: 10pt;
+    }
+    
+    .print-format .rich p {
+      margin: 0 0 4px;
+    }
+    
+    .print-format .rich > :last-child {
+      margin-bottom: 0;
+    }
+    
+    .print-format .file {
+      font-size: 8.5pt;
+    }
+    
+    /* Signature */
+    .print-format .signature {
+      margin-top: 14px;
+    }
+    
+    .print-format .sign-space {
+      height: 20mm;
+    }
+    
+    .print-format .sign-line {
+      display: inline-block;
+      min-width: 65mm;
+      border-top: 1px solid #17243d;
+      padding-top: 3px;
+    }
+    
+    /* Outer table: repeat the Letter Head on each printed page */
+    .print-format table.shell {
+      margin: 0;
+    }
+    
+    .print-format .shell > thead {
+      display: table-header-group;
+    }
+    
+    .print-format .shell > tfoot {
+      display: table-footer-group;
+    }
+    
+    .print-format .shell > thead > tr > td,
+    .print-format .shell > tbody > tr > td,
+    .print-format .shell > tfoot > tr > td {
+      border: 0 !important;
+      padding: 0 6mm !important;
+      vertical-align: top;
+    }
+    
+    .print-format .shell > thead > tr > td {
+      padding-top: 5mm !important;
+      padding-bottom: 3mm !important;
+    }
+    
+    .print-format .shell > tbody > tr {
+      page-break-inside: auto;
+      break-inside: auto;
+    }
+    
+    .print-format .shell-foot {
+      height: 5mm;
+    }
+    
+    /* Reonaue Letter Head */
+    .print-format .reonaue-letter-head {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .print-format .reonaue-letter-head img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0;
+    }
+    
+    .print-format .reonaue-letter-head p {
+      margin: 0;
+    }
+    
+    /* Full border on each printed page */
+    .page-frame {
+      display: none;
+    }
+    
+    @media print {
+      .print-format {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none;
+      }
+    
+      .page-frame {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 1px solid #0b2150;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+    
+      /* Keep the signature block near the bottom of page 1 */
+      .print-format .first-page {
+        display: flex;
+        flex-direction: column;
+        min-height: 226mm;
+      }
+    
+      .print-format .first-page > * {
+        flex-shrink: 0;
+      }
+    
+      .print-format .first-page > .signature {
+        margin-top: auto;
+        padding-top: 14px;
+      }
+    }
+    
+    /* Screen preview */
+    @media screen {
+      .print-format {
+        border: 1px solid #0b2150;
+        padding: 4mm !important;
+      }
+    }
+    
+    /* Page 1 spacing */
+    .print-format .first-page > p {
+      margin: 0 0 8px;
+    }
+    
+    .print-format .first-page > .info {
+      margin-bottom: 8px;
+    }
+    
+    .print-format .first-page > h2.base {
+      margin-top: 8px;
+    }
+    
+    /* Technical section subheadings and their content */
+    .print-format .section {
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+    
+    .print-format .section h2 {
+      margin-top: 0;
+      margin-bottom: 4px;
+      padding-top: 0;
+      line-height: 1.3;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    
+    .print-format .section h2 + .rich,
+    .print-format .section h2 + .grid {
+      margin-top: 0;
+      page-break-before: avoid;
+      break-before: avoid;
+    }
+    
+    .print-format .section .rich {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+    
+    /* Montserrat font */
+    @font-face {
+      font-family: "REOMontserrat";
+      src: url("/files/Montserrat-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+    
+    @font-face {
+      font-family: "REOMontserrat";
+      src: url("/files/Montserrat-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    
+    .print-format,
+    .print-format * {
+      font-family: "REOMontserrat", Montserrat, Arial, sans-serif !important;
+    }
+    
+    /* Black text */
+    .print-format,
+    .print-format *:not(a) {
+      color: #000 !important;
+    }
+    </style>
+    
+    {%- macro money(v) -%}{{ frappe.utils.fmt_money(v or 0, precision=2) }}{%- endmacro -%}
+    {%- macro cur(v) -%}{{ doc.currency }}&nbsp;{{ money(v) }}{%- endmacro -%}
+    {%- macro qty(v) -%}{{ "{:,.3f}".format(v or 0).rstrip("0").rstrip(".") }}{%- endmacro -%}
+    {%- macro date(v) -%}{{ frappe.utils.formatdate(v, "dd-MM-yyyy") if v else "" }}{%- endmacro -%}
+    
+    {%- macro rich(v) -%}
+      {%- if v and ("<p" in v or "<ul" in v or "<ol" in v or "<div" in v) -%}
+        <div class="rich ql-editor">{{ v }}</div>
+      {%- elif v -%}
+        <div class="rich plain">{{ v|trim|e }}</div>
+      {%- endif -%}
+    {%- endmacro -%}
+    
+    {%- set company_name = frappe.db.get_value("Company", doc.company, "company_name") or doc.company -%}
+    {%- set letter_head_html = frappe.db.get_value("Letter Head", "Reonaue", "content") or "" -%}
+    
+    {# Customer contact #}
+    {%- set contact = frappe.db.get_value("Contact", doc.contact_person, ["salutation", "first_name", "last_name"], as_dict=True) if doc.get("contact_person") else None -%}
+    {%- set attention = doc.get("attention") or ([contact.first_name, contact.last_name]|select|join(" ") if contact else "") -%}
+    {%- set contact_no = doc.get("contact_no") or doc.get("contact_mobile") or "" -%}
+    
+    {# Authorized representative: quotation owner and linked Employee #}
+    {%- set rep_id = doc.owner -%}
+    {%- set rep = frappe.db.get_value("User", rep_id, ["full_name", "email", "mobile_no", "phone"], as_dict=True) if rep_id else None -%}
+    
+    {# First find Employee using the linked User ID #}
+    {%- set emp = frappe.db.get_value(
+        "Employee",
+        {"user_id": rep_id},
+        ["employee_name", "designation", "cell_number", "company_email"],
+        as_dict=True
+    ) if rep_id else None -%}
+    
+    {# Fallback: find Employee using company email if user_id is not linked #}
+    {%- if not emp and rep_id -%}
+      {%- set emp = frappe.db.get_value(
+          "Employee",
+          {"company_email": rep_id},
+          ["employee_name", "designation", "cell_number", "company_email"],
+          as_dict=True
+      ) -%}
+    {%- endif -%}
+    
+    {%- set rep_name = (emp.employee_name if emp else "") or (rep.full_name if rep else "") or rep_id -%}
+    {%- set rep_designation = emp.designation if emp else "" -%}
+    {%- set rep_email = (emp.company_email if emp else "") or (rep.email if rep else "") or rep_id -%}
+    {%- set rep_phone = (emp.cell_number if emp else "") or ((rep.mobile_no or rep.phone) if rep else "") -%}
+    
+    {# RFQ reference #}
+    {%- set rfq = namespace(names=[]) -%}
+    {%- if doc.get("supplier_quotation") -%}
+      {%- for row in frappe.get_doc("Supplier Quotation", doc.supplier_quotation).get("items") -%}
+        {%- if row.request_for_quotation and row.request_for_quotation not in rfq.names -%}
+          {%- set rfq.names = rfq.names + [row.request_for_quotation] -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    
+    {# Revision number #}
+    {%- set rev = namespace(n=0, prev=doc.get("amended_from")) -%}
+    {%- for i in range(50) -%}
+      {%- if rev.prev -%}
+        {%- set rev.n = rev.n + 1 -%}
+        {%- set rev.prev = frappe.db.get_value("Quotation", rev.prev, "amended_from") -%}
+      {%- endif -%}
+    {%- endfor -%}
+    
+    {# Technical scope and subsequent sections #}
+    {%- set basis = doc.get("quotation_basis") or [] -%}
+    {%- set remarks = doc.get("remarks") -%}
+    {%- set scope_supply = doc.get("scope_of_supply_services") -%}
+    {%- set exclusions = doc.get("exclusions") -%}
+    {%- set engineering = doc.get("engineering_project_deliverables") -%}
+    {%- set clarifications = doc.get("technical_clarifications") -%}
+    {%- set optional = doc.get("optional_items") or [] -%}
+    {%- set files = doc.get("quotation_attachments") or [] -%}
+    
+    {%- set has_scope = basis or remarks or scope_supply or exclusions -%}
+    {%- set has_deliverables = engineering or clarifications -%}
+    
+    <div class="page-frame"></div>
+    
+    <table class="shell">
+      <thead>
+        <tr>
+          <td>
+            <div class="reonaue-letter-head">
+              {{ letter_head_html }}
+            </div>
+          </td>
+        </tr>
+      </thead>
+    
+      <tfoot>
+        <tr>
+          <td><div class="shell-foot"></div></td>
+        </tr>
+      </tfoot>
+    
+      <tbody>
+        <tr>
+          <td>
+    
+            {# FIRST PAGE #}
+            <div class="first-page">
+    
+              <h1>Sales Quotation</h1>
+    
+              <table class="info">
+                <colgroup>
+                  <col style="width:15%">
+                  <col style="width:29%">
+                  <col style="width:18%">
+                  <col style="width:27%">
+                  <col style="width:6%">
+                  <col style="width:5%">
+                </colgroup>
+    
+                <tr>
+                  <th>Customer ID</th>
+                  <td>{{ (doc.party_name or "")|e }}</td>
+                  <th>Quotation No.</th>
+                  <td>{{ doc.name }}</td>
+                  <th>Rev</th>
+                  <td>{{ rev.n }}</td>
+                </tr>
+    
+                <tr>
+                  <td colspan="2" rowspan="3" class="address">
+                    {{ (doc.customer_name or "")|e }}<br>
+                    {{ doc.address_display or "" }}
+                  </td>
+                  <th>Issue date</th>
+                  <td colspan="3">{{ date(doc.transaction_date) }}</td>
+                </tr>
+    
+                <tr>
+                  <th>RFQ reference</th>
+                  <td colspan="3">
+                    {% if rfq.names %}
+                      {% for name in rfq.names %}
+                        <div>
+                          {{ name|e }} /
+                          {{ date(frappe.db.get_value("Request for Quotation", name, "transaction_date")) }}
+                        </div>
+                      {% endfor %}
+                    {% else %}
+                      {{ [(doc.get("rfq_number") or "")|e, date(doc.get("rfq_date"))]|select|join(" / ") }}
+                    {% endif %}
+                  </td>
+                </tr>
+    
+                <tr>
+                  <th>Site / end user</th>
+                  <td colspan="3">{{ (doc.get("site_or_enduser") or "")|e }}</td>
+                </tr>
+    
+                <tr>
+                  <th>Attention</th>
+                  <td>{{ attention|e }}</td>
+                  <th>Contact No.</th>
+                  <td colspan="3">{{ contact_no|e }}</td>
+                </tr>
+    
+                <tr>
+                  <th>Project</th>
+                  <td colspan="5">{{ (doc.get("project_name") or "")|e }}</td>
+                </tr>
+              </table>
+                
+                <br>
+              <p>
+                {% if attention %}
+                  Dear {{ ((contact.salutation if contact else "") or "Mr./Ms.")|e }} {{ attention|e }},
+                {% else %}
+                  Dear Sir/Madam,
+                {% endif %}
+              </p>
+    
+              <p>
+                Thank you for your enquiry. We are pleased to submit our quotation for
+                {{ (doc.get("quotation_subject") or "the proposed systems and services")|e }}
+                {% if doc.get("project_name") %} for {{ doc.project_name|e }}{% endif %}.
+                The equipment and services quoted are detailed in the following schedules.
+              </p>
+    
+              <h2 class="base">1. Base Quotation</h2>
+              <p class="currency">Currency: {{ doc.currency }}</p>
+    
+              <table class="grid">
+                <colgroup>
+                  <col style="width:17%">
+                  <col style="width:38%">
+                  <col style="width:8%">
+                  <col style="width:8%">
+                  <col style="width:14%">
+                  <col style="width:15%">
+                </colgroup>
+    
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Description / scope reference</th>
+                    <th class="num">Qty</th>
+                    <th>Unit</th>
+                    <th class="num">Unit price</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+    
+                <tbody>
+                  {% for row in doc.items %}
+                    <tr>
+                      <td class="code">{{ (row.item_code or "")|e }}</td>
+                      <td>
+                        {{ (row.item_name or "")|e }}
+                        {% if row.description and row.description|striptags|trim != (row.item_name or "")|trim %}
+                          <div class="rich">{{ row.description }}</div>
+                        {% endif %}
+                      </td>
+                      <td class="num">{{ qty(row.qty) }}</td>
+                      <td>{{ (row.uom or "")|e }}</td>
+                      <td class="num">{{ money(row.rate) }}</td>
+                      <td class="num">{{ money(row.amount) }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+    
+              <table class="grid summary keep">
+                <colgroup>
+                  <col style="width:75%">
+                  <col style="width:25%">
+                </colgroup>
+    
+                <thead>
+                  <tr>
+                    <th>Price summary</th>
+                    <th class="num">Amount</th>
+                  </tr>
+                </thead>
+    
+                <tbody>
+                  <tr>
+                    <td>Subtotal before VAT</td>
+                    <td class="num">{{ cur(doc.net_total) }}</td>
+                  </tr>
+    
+                  {% for tax in doc.taxes %}
+                    {% set tax_value = tax.tax_amount_after_discount_amount %}
+                    {% if tax_value %}
+                      <tr>
+                        <td>{{ (tax.description or tax.account_head)|e }}</td>
+                        <td class="num">{{ cur(tax_value) }}</td>
+                      </tr>
+                    {% endif %}
+                  {% endfor %}
+    
+                  <tr class="total">
+                    <td>Total quoted amount</td>
+                    <td class="num">{{ cur(doc.grand_total) }}</td>
+                  </tr>
+                </tbody>
+              </table>
+    
+              {# Authorized representative #}
+              <div class="signature keep">
+                <strong>For {{ company_name|e }}</strong>
+                <div class="sign-space"></div>
+    
+                <div>
+                  {{ rep_name|e }}
+                  {% if rep_designation %}
+                    — {{ rep_designation|e }}
+                  {% endif %}
+                </div>
+    
+                <div>
+                  {{ rep_email|e }}
+                  {% if rep_phone %}
+                    / {{ rep_phone|e }}
+                  {% endif %}
+                </div>
+              </div>
+    
+            </div>
+    
+            {# TECHNICAL SCOPE #}
+            {% if has_scope or has_deliverables or optional or files %}
+              <div class="new-page"></div>
+            {% endif %}
+    
+            {% if has_scope %}
+              <h1>Technical Scope</h1>
+            {% endif %}
+    
+            {# 2. Quotation Basis #}
+            {% if basis %}
+              <div class="section">
+                <h2>2. Quotation Basis</h2>
+    
+                <table class="grid">
+                  <colgroup>
+                    <col style="width:48%">
+                    <col style="width:34%">
+                    <col style="width:18%">
+                  </colgroup>
+    
+                  <thead>
+                    <tr>
+                      <th>Reference document</th>
+                      <th>Document no. / revision</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for row in basis %}
+                      <tr>
+                        <td>{{ (row.reference_document or "")|e }}</td>
+                        <td>{{ (row.document_revision or "")|e }}</td>
+                        <td>{{ date(row.document_date) }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+    
+            {# Remarks - not numbered #}
+            {% if remarks and remarks|striptags|trim %}
+              <div class="section">
+                <h2>Remarks</h2>
+                {{ rich(remarks) }}
+              </div>
+            {% endif %}
+    
+            {# 3. Scope of Supply and Services #}
+            {% if scope_supply and scope_supply|striptags|trim %}
+              <div class="section">
+                <h2>3. Scope of Supply and Services</h2>
+                {{ rich(scope_supply) }}
+              </div>
+            {% endif %}
+    
+            {# 4. Exclusions #}
+            {% if exclusions and exclusions|striptags|trim %}
+              <div class="section">
+                <h2>4. Exclusions</h2>
+                {{ rich(exclusions) }}
+              </div>
+            {% endif %}
+    
+            {# Deliverables and Options #}
+            {% if has_deliverables or optional %}
+              <h1 class="sub">Deliverables and Options</h1>
+            {% endif %}
+    
+            {# 5. Engineering and Project Deliverables #}
+            {% if engineering and engineering|striptags|trim %}
+              <div class="section">
+                <h2>5. Engineering and Project Deliverables</h2>
+                {{ rich(engineering) }}
+              </div>
+            {% endif %}
+    
+            {# 6. Technical Clarifications #}
+            {% if clarifications and clarifications|striptags|trim %}
+              <div class="section">
+                <h2>6. Technical Clarifications</h2>
+                {{ rich(clarifications) }}
+              </div>
+            {% endif %}
+    
+            {# 7. Optional Items #}
+            {% if optional %}
+              <div class="section">
+                <h2>7. Optional Items</h2>
+                <p>Optional items are priced separately from the base quotation.</p>
+    
+                <table class="grid">
+                  <colgroup>
+                    <col style="width:23%">
+                    <col style="width:32%">
+                    <col style="width:8%">
+                    <col style="width:8%">
+                    <col style="width:14%">
+                    <col style="width:15%">
+                  </colgroup>
+    
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Optional scope</th>
+                      <th class="num">Qty</th>
+                      <th>Unit</th>
+                      <th class="num">Unit price</th>
+                      <th class="num">Amount</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for row in optional %}
+                      <tr>
+                        <td class="code">{{ (row.item or "O" ~ loop.index)|e }}</td>
+                        <td class="plain">{{ (row.optional_scope or "")|e }}</td>
+                        <td class="num">{{ qty(row.qty) }}</td>
+                        <td>{{ (row.uom or "")|e }}</td>
+                        <td class="num">{{ money(row.unit_price) }}</td>
+                        <td class="num">{{ money(row.amount) }}</td>
+                      </tr>
+                    {% endfor %}
+    
+                    <tr class="total">
+                      <td colspan="5" class="num">
+                        Optional items total ({{ doc.currency }})
+                      </td>
+                      <td class="num">
+                        {{ money(doc.get("optional_items_total")) }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+    
+            {# 8. Attachments #}
+            {% if files %}
+              <div class="section">
+                <h2>8. Attachments</h2>
+    
+                <table class="grid">
+                  <colgroup>
+                    <col style="width:65%">
+                    <col style="width:35%">
+                  </colgroup>
+    
+                  <thead>
+                    <tr>
+                      <th>Attachment</th>
+                      <th>Document no. / revision</th>
+                    </tr>
+                  </thead>
+    
+                  <tbody>
+                    {% for row in files %}
+                      <tr>
+                        <td>
+                          {{ (row.attachment_name or "")|e }}
+    
+                          {% if row.file %}
+                            <div class="file">
+                              <a href="{{ frappe.utils.get_url(row.file)|e }}">
+                                {{ row.file.split("/")[-1]|e }}
+                              </a>
+                            </div>
+                          {% endif %}
+                        </td>
+                        <td>{{ (row.document_revision or "")|e }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+    
+          </td>
+        </tr>
+      </tbody>
+    </table>
