@@ -348,5 +348,109 @@
         "options": "Sales Order Approval Detail",
         "label": "Sales Order Approval Detail",
         "insert_after": "tab_so_workflow"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_requirements_tab",
+        "fieldname": "reonau_requirements_tab",
+        "fieldtype": "Tab Break",
+        "label": "Delivery & Quality Requirements",
+        "insert_after": "terms"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_delivery_arrangement",
+        "fieldname": "delivery_arrangement",
+        "fieldtype": "Small Text",
+        "label": "Delivery Arrangement",
+        "insert_after": "reonau_requirements_tab",
+        "allow_on_submit": 1,
+        "description": "Delivery or collection, named place and Incoterm with edition if agreed"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_packing_and_identification",
+        "fieldname": "packing_and_identification",
+        "fieldtype": "Small Text",
+        "label": "Packing and Identification",
+        "insert_after": "delivery_arrangement",
+        "allow_on_submit": 1,
+        "description": "Packing requirements, project or panel tags and package markings"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_technical_scope",
+        "fieldname": "technical_scope",
+        "fieldtype": "Attach",
+        "label": "Technical Scope",
+        "insert_after": "packing_and_identification",
+        "allow_on_submit": 1,
+        "description": "Attach approved specification, datasheet, drawing or scope of work with document number and revision"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_requirements_column",
+        "fieldname": "reonau_requirements_column",
+        "fieldtype": "Column Break",
+        "insert_after": "technical_scope"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_inspection_and_testing",
+        "fieldname": "inspection_and_testing",
+        "fieldtype": "Small Text",
+        "label": "Inspection and Testing",
+        "insert_after": "reonau_requirements_column",
+        "allow_on_submit": 1,
+        "description": "Inspection plan, test scope, witness points or factory acceptance test, as agreed"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_delivery_documentation",
+        "fieldname": "delivery_documentation",
+        "fieldtype": "Small Text",
+        "label": "Delivery Documentation",
+        "insert_after": "inspection_and_testing",
+        "allow_on_submit": 1,
+        "description": "Delivery note, packing list, certificate of conformity, test reports or manuals, as applicable"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_approved_deviations",
+        "fieldname": "approved_deviations",
+        "fieldtype": "Small Text",
+        "label": "Approved Deviations",
+        "insert_after": "delivery_documentation",
+        "allow_on_submit": 1,
+        "description": "Description and approval reference, if applicable"
+    },
+    {
+        "doctype": "Custom Field",
+        "dt": "Purchase Order",
+        "module": "Reonau",
+        "name": "purchase_order_final_approver",
+        "fieldname": "final_approver",
+        "fieldtype": "Link",
+        "label": "Approved By",
+        "options": "User",
+        "insert_after": "approved_deviations",
+        "allow_on_submit": 1,
+        "description": "User who approved the Purchase Order"
     }
 ]

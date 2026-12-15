@@ -2,7 +2,7 @@
 
 ERP Customisation for Reonau
 
-#### Bug F### v1.0.0 (2026-12-12)
+####### v1.0.0 (2026-12-12)
 
 #### New Features
 - Initial version
@@ -11,10 +11,10 @@ ERP Customisation for Reonau
 #### Bug Fixes
 - 
 
-####### v1.0.1 (2026-12-14)
+####### v1.0.1 (2026-12-15)
 
 #### New Features
-- Print formats for Quotation, Sales Order, Sales Invoice
+- New print formats for Sales Quotation, Sales Order, Sales Invoice, Purchase Order
 #### Improvements
 -
 #### Bug Fixes

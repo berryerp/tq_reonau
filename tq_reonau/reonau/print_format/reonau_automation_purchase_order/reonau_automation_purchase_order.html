@@ -1,0 +1,579 @@
+
+<style>
+  @page {
+    size: A4;
+    margin: 8mm 8mm 12mm 8mm;
+    @bottom-center { content: "Page " counter(page); font-size: 9pt; }
+  }
+
+  .print-format { font-family: Montserrat, Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.45; color: #000; background: #fff; }
+  .print-format table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .print-format h1 { font-size: 17pt; font-weight: 700; margin: 0 0 10px; line-height: 1.25; }
+  .print-format h2 { font-size: 12pt; font-weight: 700; margin: 14px 0 8px; line-height: 1.3; page-break-after: avoid; break-after: avoid; }
+  .print-format h2.first { margin-top: 0; }
+  .print-format p { margin: 0 0 14px; font-size: 10pt; }
+  .print-format .note { margin: -8px 0 14px; font-size: 9pt; }
+
+  /* One gap (14px) between all sections */
+  .print-format .info, .print-format .grid { margin: 0 0 14px; }
+
+  /* Information tables (black borders) */
+  .print-format .info th, .print-format .info td {
+    border: 1px solid #7d8594; padding: 4px 6px; text-align: left; vertical-align: middle;
+    word-wrap: break-word; overflow-wrap: break-word; font-size: 10pt;
+  }
+  .print-format .info th { font-weight: 700; }
+  .print-format .info td.tall { height: 30mm; vertical-align: top; }
+  .print-format .info td.comments { height: 32mm; }
+
+  /* Data tables (blue header) */
+  .print-format .grid th, .print-format .grid td {
+    border: 1px solid #cfd4dc; padding: 5px 6px; text-align: left; vertical-align: top;
+    word-wrap: break-word; overflow-wrap: break-word; font-size: 10pt;
+  }
+  .print-format .grid th { background: #dce6f1; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-format .grid .num { text-align: right; }
+  .print-format .grid td.num { white-space: nowrap; }
+  .print-format .grid .total td { font-weight: 700; }
+  .print-format .grid td.label { font-weight: 700; }
+  .print-format .items-grid th, .print-format .items-grid td { font-size: 9pt; }
+
+  /* Address boxes */
+  .print-format .box td { vertical-align: top; height: 24mm; }
+  .print-format .box p { margin: 0 0 3px; }
+  .print-format .small { font-size: 9pt; }
+
+  .print-format .rich p { margin: 0 0 3px; font-size: inherit; }
+  .print-format .rich ul, .print-format .rich ol { margin: 4px 0; padding-left: 18px; }
+  .print-format .rich.ql-editor { padding: 0; height: auto; overflow: visible; }
+  .print-format .items-grid .rich, .print-format .items-grid .rich p, .print-format .items-grid .rich li { font-size: 8.5pt; }
+  .print-format .plain { white-space: pre-wrap; }
+
+  /* Payment schedule nested table */
+  .print-format .schedule { width: 100%; margin: 4px 0 0; font-size: 9pt; table-layout: auto; border-collapse: collapse; }
+  .print-format .schedule th,
+  .print-format .schedule td {
+    border: 0;
+    padding: 2px 5px;
+    font-size: 9pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-format .schedule th { font-weight: 700; background: transparent; }
+  .print-format .schedule td.num,
+  .print-format .schedule th.num { text-align: right; white-space: nowrap; }
+
+  /* Pagination */
+  .print-format thead { display: table-header-group; }
+  .print-format tr { page-break-inside: avoid; break-inside: avoid; }
+  .print-format .keep { page-break-inside: avoid; break-inside: avoid; }
+  .print-format .new-page { page-break-before: always; break-before: page; }
+
+  /* Outer table: repeats the Letter Head on each printed page */
+  .print-format table.shell { margin: 0; }
+  .print-format .shell > thead { display: table-header-group; }
+  .print-format .shell > tfoot { display: table-footer-group; }
+  .print-format .shell > thead > tr > td,
+  .print-format .shell > tbody > tr > td,
+  .print-format .shell > tfoot > tr > td { border: 0 !important; padding: 0 6mm !important; vertical-align: top; }
+  .print-format .shell > thead > tr > td { padding-top: 5mm !important; padding-bottom: 3mm !important; }
+  .print-format .shell > tbody > tr { page-break-inside: auto; break-inside: auto; }
+  .print-format .shell-foot { height: 2mm; }
+
+  .print-format .reonaue-letter-head { width: 100%; }
+  .print-format .reonaue-letter-head img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; }
+  .print-format .reonaue-letter-head p { margin: 0; }
+
+  .page-frame { display: none; }
+
+
+/* Prevent content from overflowing between table columns */
+.print-format table.grid {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.print-format table.grid th,
+.print-format table.grid td {
+    box-sizing: border-box;
+    overflow-wrap: anywhere !important;
+    word-wrap: break-word !important;
+    white-space: normal;
+    vertical-align: top;
+}
+
+/* Payment terms */
+.print-format .payment-terms {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Payment schedule nested table */
+.print-format table.schedule {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+}
+
+.print-format table.schedule th,
+.print-format table.schedule td {
+    padding: 3px 2px !important;
+    font-size: 8pt !important;
+    overflow-wrap: anywhere !important;
+}
+
+
+  @media print {
+    .print-format { margin: 0 !important; padding: 0 !important; max-width: none; }
+    .page-frame {
+      display: block; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      border: 1px solid #0b2150; box-sizing: border-box; pointer-events: none; z-index: 9999;
+    }
+  }
+
+  @media screen { .print-format { border: 1px solid #0b2150; padding: 4mm !important; } }
+
+  @font-face { font-family: "REOMontserrat"; src: url("/files/Montserrat-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "REOMontserrat"; src: url("/files/Montserrat-Bold.woff2") format("woff2"); font-weight: 700; }
+  .print-format, .print-format * { font-family: "REOMontserrat", Montserrat, Arial, sans-serif !important; }
+  .print-format, .print-format *:not(a) { color: #000 !important; }
+
+
+  /* Explicit borders for the two-column requirement tables (Sections 4 and 5) */
+  .print-format table.grid {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    table-layout: fixed;
+  }
+  .print-format table.grid > thead > tr > th,
+  .print-format table.grid > tbody > tr > td {
+    display: table-cell !important;
+    border: 1px solid #cfd4dc !important;
+    padding: 5px 6px !important;
+    vertical-align: top !important;
+  }
+  .print-format table.grid > tbody > tr > td.label {
+    display: table-cell !important;
+    width: 34%;
+    font-weight: 700 !important;
+    border: 1px solid #cfd4dc !important;
+  }
+  /* Keep the nested payment schedule borderless inside its parent cell */
+  .print-format table.grid table.schedule {
+    width: 100% !important;
+    border: 0 !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+  }
+  .print-format table.grid table.schedule th,
+  .print-format table.grid table.schedule td {
+    border: 0 !important;
+    padding: 2px 5px !important;
+    display: table-cell !important;
+  }
+
+</style>
+
+{%- macro money(v) -%}{{ frappe.utils.fmt_money(v or 0, currency=doc.currency, precision=2) }}{%- endmacro -%}
+{%- macro qty(v) -%}{{ "{:,.3f}".format(v or 0).rstrip("0").rstrip(".") }}{%- endmacro -%}
+{%- macro date(v) -%}{{ frappe.utils.formatdate(v, "dd-MM-yyyy") if v else "" }}{%- endmacro -%}
+
+{%- macro rich(v) -%}
+{%- if v and ("<p" in v or "<ul" in v or "<ol" in v or "<div" in v) -%}
+  <div class="rich ql-editor">{{ v }}</div>
+{%- elif v -%}
+  <div class="rich plain">{{ v|trim|e }}</div>
+{%- endif -%}
+{%- endmacro -%}
+
+{%- macro person(user) -%}
+{%- if user -%}{{ (frappe.db.get_value("Employee", {"user_id": user}, "employee_name") or frappe.db.get_value("User", user, "full_name") or user)|e }}{%- endif -%}
+{%- endmacro -%}
+
+{%- set company = frappe.get_doc("Company", doc.company) -%}
+{%- set letter_head_html = frappe.db.get_value("Letter Head", "Reonaue", "content") or "" -%}
+
+{# Revision number: follows the amended_from chain #}
+{%- set rev = namespace(n=0, prev=doc.get("amended_from")) -%}
+{%- for i in range(50) -%}
+{%- if rev.prev -%}
+  {%- set rev.n = rev.n + 1 -%}
+  {%- set rev.prev = frappe.db.get_value("Purchase Order", rev.prev, "amended_from") -%}
+{%- endif -%}
+{%- endfor -%}
+
+{# Linked Supplier Quotations, Material Requests and required dates, from item rows #}
+{%- set refs = namespace(quotes=[], requests=[], dates=[], project=doc.get("project")) -%}
+{%- for row in doc.items -%}
+{%- if row.get("supplier_quotation") and row.supplier_quotation not in refs.quotes -%}
+  {%- set refs.quotes = refs.quotes + [row.supplier_quotation] -%}
+{%- endif -%}
+{%- if row.get("material_request") and row.material_request not in refs.requests -%}
+  {%- set refs.requests = refs.requests + [row.material_request] -%}
+{%- endif -%}
+{%- if row.get("schedule_date") and (row.schedule_date|string) not in refs.dates -%}
+  {%- set refs.dates = refs.dates + [row.schedule_date|string] -%}
+{%- endif -%}
+{%- if not refs.project and row.get("project") -%}
+  {%- set refs.project = row.project -%}
+{%- endif -%}
+{%- endfor -%}
+
+{# Supplier contact: selected Supplier Contact in Purchase Order #}
+{%- set supplier_contact_name = doc.get("contact_display") or "" -%}
+{%- set supplier_contact_mobile = doc.get("contact_mobile") or "" -%}
+{%- set supplier_contact_email = doc.get("contact_email") or "" -%}
+
+{# Order value: VAT rows are percentage taxes or rows labelled VAT; other charges are what is left #}
+{%- set tax_inclusive = doc.taxes|selectattr("included_in_print_rate")|list -%}
+{%- set vat = namespace(total=0) -%}
+{%- for tax in doc.taxes -%}
+{%- if (tax.get("category") or "") != "Valuation" and (tax.charge_type != "Actual" or "vat" in ((tax.description or "") ~ " " ~ (tax.account_head or ""))|lower) -%}
+  {%- set vat.total = vat.total + (tax.tax_amount_after_discount_amount or tax.tax_amount or 0) -%}
+{%- endif -%}
+{%- endfor -%}
+
+{%- set discount = doc.get("discount_amount") or 0 -%}
+{%- set subtotal = ((doc.get("net_total") or 0) + discount) if tax_inclusive else (doc.get("total") or 0) -%}
+{%- set order_total = doc.get("grand_total") or 0 -%}
+{%- set total_before_vat = order_total - vat.total -%}
+{%- set other_charges = (total_before_vat - (subtotal - discount))|round(2) -%}
+
+<div class="page-frame"></div>
+
+<table class="shell">
+<thead><tr><td><div class="reonaue-letter-head">{{ letter_head_html }}</div></td></tr></thead>
+<tfoot><tr><td><div class="shell-foot"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+  <h1>Purchase Order</h1>
+
+  <table class="info">
+    <colgroup><col style="width:20%"><col style="width:30%"><col style="width:19%"><col style="width:31%"></colgroup>
+
+    <tr><th>PO number</th><td>{{ doc.name|e }}</td><th>Issue date</th><td>{{ date(doc.transaction_date) }}</td></tr>
+
+    <tr><th>Revision</th><td>{{ rev.n }}</td><th>Currency</th><td>{{ doc.currency|e }}</td></tr>
+
+    <tr>
+      <th>Supplier quote</th>
+      <td>
+        {% for q in refs.quotes %}
+          <div>{{ q|e }}</div>
+        {% endfor %}
+      </td>
+      <th>Project / job</th>
+      <td>{{ (refs.project or "")|e }}</td>
+    </tr>
+
+    <tr>
+      <th>Purchase request</th>
+      <td>
+        {% for mr in refs.requests %}
+          <div>{{ mr|e }}</div>
+        {% endfor %}
+      </td>
+      <th>Buyer contact</th>
+      <td>
+        {{ supplier_contact_name|e }}
+        {% if supplier_contact_mobile %}
+          <div class="small">{{ supplier_contact_mobile|e }}</div>
+        {% endif %}
+        {% if supplier_contact_email %}
+          <div class="small">{{ supplier_contact_email|e }}</div>
+        {% endif %}
+      </td>
+    </tr>
+  </table>
+
+  <h2>1. Supplier, billing and delivery</h2>
+
+  <table class="grid box">
+    <colgroup><col style="width:32%"><col style="width:34%"><col style="width:34%"></colgroup>
+    <thead>
+      <tr><th>Supplier</th><th>Bill to</th><th>Ship to / service site</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <strong>{{ (doc.supplier_name or doc.supplier or "")|e }}</strong>
+          {% if doc.get("address_display") %}
+            <br>{{ doc.address_display }}
+          {% endif %}
+          {% if supplier_contact_name or supplier_contact_mobile or supplier_contact_email %}
+            <div class="small" style="margin-top:6px">
+              {% if supplier_contact_name %}
+                <div>Attn: {{ supplier_contact_name|e }}</div>
+              {% endif %}
+              {% if supplier_contact_mobile %}
+                <div>{{ supplier_contact_mobile|e }}</div>
+              {% endif %}
+              {% if supplier_contact_email %}
+                <div>{{ supplier_contact_email|e }}</div>
+              {% endif %}
+            </div>
+          {% endif %}
+        </td>
+
+        <td>
+          <strong>{{ (company.company_name or company.name)|e }}</strong>
+          {% if doc.get("billing_address_display") %}
+            <br>{{ doc.billing_address_display }}
+          {% endif %}
+        </td>
+
+        <td>
+          {% if doc.get("shipping_address_display") %}
+            {{ doc.shipping_address_display }}
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Ordered materials and services</h2>
+
+  <table class="grid items-grid">
+    <colgroup>
+      <col style="width:8%"><col style="width:30%"><col style="width:22%"><col style="width:7%"><col style="width:8%"><col style="width:12%"><col style="width:13%">
+    </colgroup>
+
+    <thead>
+      <tr>
+        <th>Sl.No.</th>
+        <th>Item code / description</th>
+        <th>Make / part no. or scope ref.</th>
+        <th class="num">Qty</th>
+        <th>Unit</th>
+        <th class="num">Unit price</th>
+        <th class="num">Net amount</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for row in doc.items %}
+        {%- set make = row.get("brand") or row.get("manufacturer") or "" -%}
+        {%- set part_no = row.get("manufacturer_part_no") or row.get("supplier_part_no") or "" -%}
+
+        <tr>
+          <td>{{ loop.index }}</td>
+
+          <td>
+            <strong>{{ (row.item_code or row.item_name or "")|e }}</strong>
+
+            {% if row.item_name and row.item_name != row.item_code %}
+              <div>{{ row.item_name|e }}</div>
+            {% endif %}
+
+            {% if row.description and row.description|striptags|trim not in [(row.item_name or "")|trim, (row.item_code or "")|trim] %}
+              <div class="rich">{{ row.description }}</div>
+            {% endif %}
+          </td>
+
+          <td>{{ make|e }}{% if make and part_no %}<br>{% endif %}{{ part_no|e }}</td>
+          <td class="num">{{ qty(row.qty) }}</td>
+          <td>{{ (row.uom or "")|e }}</td>
+          <td class="num">{{ money(row.rate) }}</td>
+          <td class="num">{{ money(row.net_amount if tax_inclusive else row.amount) }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="note">Net line amounts reflect any line discounts and exclude VAT.</p>
+
+  <table class="grid summary keep">
+    <colgroup><col style="width:75%"><col style="width:25%"></colgroup>
+
+    <thead>
+      <tr><th>Order value</th><th class="num">Amount</th></tr>
+    </thead>
+
+    <tbody>
+      <tr><td>Subtotal of net line amounts</td><td class="num">{{ money(subtotal) }}</td></tr>
+      <tr><td>Less order-level discount, if applicable</td><td class="num">{{ money(discount) }}</td></tr>
+      <tr><td>Add freight / packing, if charged separately</td><td class="num">{{ money(other_charges) }}</td></tr>
+      <tr><td>Total before VAT</td><td class="num">{{ money(total_before_vat) }}</td></tr>
+      <tr><td>VAT, if applicable</td><td class="num">{{ money(vat.total) }}</td></tr>
+
+      {% if doc.get("rounded_total") and doc.get("rounding_adjustment") %}
+        <tr><td>Rounding adjustment</td><td class="num">{{ money(doc.rounding_adjustment) }}</td></tr>
+      {% endif %}
+
+      <tr class="total">
+        <td>Total purchase order value</td>
+        <td class="num">{{ money(doc.get("rounded_total") or order_total) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="keep">
+    <h2>3. Order authorization</h2>
+
+    <table class="info">
+      <colgroup><col style="width:17%"><col style="width:33%"><col style="width:19%"><col style="width:31%"></colgroup>
+      <tr>
+        <th>Issued by</th>
+        <td>{{ person(doc.owner) }}</td>
+        <th>Approved by</th>
+        <td>{{ person(doc.get("final_approver")) }}</td>
+      </tr>
+    </table>
+  </div>
+
+</td></tr></tbody>
+</table>
+
+{# Page 2: its own table, so the Letter Head also prints after the page break #}
+
+<table class="shell new-page">
+<thead><tr><td><div class="reonaue-letter-head">{{ letter_head_html }}</div></td></tr></thead>
+<tfoot><tr><td><div class="shell-foot"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+  <h2 class="first">Delivery and order requirements</h2>
+
+  <table class="info">
+    <colgroup><col style="width:17%"><col style="width:33%"><col style="width:19%"><col style="width:31%"></colgroup>
+    <tr>
+      <th>PO number</th>
+      <td>{{ doc.name|e }}</td>
+      <th>Revision</th>
+      <td>{{ rev.n }}</td>
+    </tr>
+  </table>
+
+  <h2>4. Delivery and payment details</h2>
+
+  <table class="grid">
+    <colgroup><col style="width:34%"><col style="width:66%"></colgroup>
+
+    <thead>
+      <tr><th>Detail</th><th>Agreed arrangement</th></tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td class="label">Required delivery / completion</td>
+        <td>
+          {% if refs.dates|length > 1 %}
+            {% for row in doc.items %}
+              {% if row.get("schedule_date") %}
+                <div>Line {{ loop.index }}: {{ date(row.schedule_date) }}</div>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+            {{ date(doc.get("schedule_date") or (refs.dates[0] if refs.dates else None)) }}
+          {% endif %}
+        </td>
+      </tr>
+
+      <tr>
+        <td class="label">Delivery arrangement</td>
+        <td>{{ rich(doc.get("delivery_arrangement")) }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Packing and identification</td>
+        <td>{{ rich(doc.get("packing_and_identification")) }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Payment schedule</td>
+
+        <td>
+            {% if doc.get("payment_terms_template") %}
+                <div class="payment-terms">
+                    <strong>Payment Terms:</strong>
+                    {{ doc.payment_terms_template|e }}
+                </div>
+            {% endif %}
+
+            {% if doc.get("payment_schedule") %}
+                <table class="schedule">
+                    <thead>
+                        <tr>
+                            <th>Payment Term</th>
+                            <th>Due Date</th>
+                            <th class="num">Percentage</th>
+                            <th class="num">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for term in doc.payment_schedule %}
+                            <tr>
+                                <td>{{ (term.payment_term or "")|e }}</td>
+                                <td>{{ date(term.due_date) }}</td>
+                                <td class="num">
+                                    {{ "%.2f"|format(term.invoice_portion or 0) }}%
+                                </td>
+                                <td class="num">{{ money(term.payment_amount) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <h2>5. Technical and quality requirements</h2>
+
+  <table class="grid">
+    <colgroup><col style="width:34%"><col style="width:66%"></colgroup>
+
+    <thead>
+      <tr><th>Requirement</th><th>Applicable reference or deliverable</th></tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td class="label">Technical scope</td>
+        <td>
+          {% if doc.get("technical_scope") %}
+            {%- set technical_scope_name = frappe.db.get_value("File", {"file_url": doc.technical_scope}, "file_name") or doc.technical_scope.split("/")[-1] -%}
+            <span>{{ technical_scope_name|e }}</span>
+            <span> - </span>
+            <a href="{{ doc.technical_scope|e }}" target="_blank">
+              View Document
+            </a>
+          {% endif %}
+        </td>
+      </tr>
+
+      <tr>
+        <td class="label">Inspection and testing</td>
+        <td>{{ rich(doc.get("inspection_and_testing")) }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Delivery documentation</td>
+        <td>{{ rich(doc.get("delivery_documentation")) }}</td>
+      </tr>
+
+      <tr>
+        <td class="label">Approved deviations</td>
+        <td>{{ rich(doc.get("approved_deviations")) }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="keep">
+    <h2>6. Supplier acknowledgement</h2>
+
+    <table class="info">
+      <colgroup><col style="width:21%"><col style="width:29%"><col style="width:17%"><col style="width:33%"></colgroup>
+
+      <tr><th>Acknowledged by</th><td></td><th>Date</th><td></td></tr>
+      <tr><th>Confirmed schedule</th><td></td><th>Contact No</th><td></td></tr>
+      <tr><th>Comments</th><td class="comments" colspan="3"></td></tr>
+    </table>
+  </div>
+
+</td></tr></tbody>
+</table>
